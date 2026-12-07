@@ -21,6 +21,7 @@ const playerSchema = new Schema<PlayerDocument>({
   },
   birthday: {
     type: Date,
+    required: false,
   },
   gender: {
     type: String,
