@@ -18,19 +18,21 @@ const MemberForm = () => {
 
 
   const handleCreate = () => {
-    handleCreatePlayer({
-      editingId: null,
-      form: {
-        ...form,
-        rank: Number(form.rank),
-        birthday: new Date(form.birthday).toISOString(),
-      },
-      onSuccess: () => {
-        resetForm()
-        setMembersFormOpen(false)
-      }
-    })
-  }
+  handleCreatePlayer({
+    editingId: null,
+    form: {
+      ...form,
+      rank: Number(form.rank),
+      birthday: form.birthday
+        ? new Date(form.birthday).toISOString()
+        : undefined,
+    },
+    onSuccess: () => {
+      resetForm()
+      setMembersFormOpen(false)
+    }
+  })
+}
 
   const inputClass =
     'w-full border-2 border-black bg-card px-3 py-2.5 text-sm text-foreground ' +

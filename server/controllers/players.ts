@@ -7,7 +7,10 @@ import { userExtractor } from '../utils/middleware'
 import { z } from 'zod'
 const playerInput = z.object({
   name: z.string(),
-  birthday: z.coerce.date(),
+  birthday: z.preprocess(
+  (value) => value === '' || value == null ? undefined : value,
+  z.coerce.date().optional()
+  ),
   gender: z.string(),
   skill: z.enum(['beginner', 'intermediate', 'advanced']),
   rank: z.coerce.number(),
