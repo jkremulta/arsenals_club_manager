@@ -89,7 +89,11 @@ const MemberForm = () => {
               <label className="text-[12px] text-muted-foreground p-1">Gender</label>
               <Select value={form.gender} onValueChange={(v) => setForm(f => ({ ...f, gender: v ?? '' }))}>
                 <Select.Trigger className={`${inputClass} h-11`}>
-                  <Select.Value placeholder="Select Gender" />
+                  <Select.Value placeholder="Select Gender">
+                    {form.gender
+                      ? form.gender.charAt(0).toUpperCase() + form.gender.slice(1)
+                      : 'Select Gender'}
+                  </Select.Value>
                 </Select.Trigger>
                 <Select.Content className="border-2 border-black text-sm">
                   <Select.Group>
